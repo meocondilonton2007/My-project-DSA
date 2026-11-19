@@ -33,4 +33,3 @@ int main(){
 	free(ma);
 	return 0;
 }
-Đang hiển thị B2 - BTH2.cpp.Trước
