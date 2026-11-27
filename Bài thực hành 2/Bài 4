@@ -141,7 +141,8 @@ int main(){
                 	insert_Head(&L, x);
             	break;
             case 2:	
-	             
+	             printf("Nhap so thông tin sv can them\n");
+	            nhap(&x);
 	            if(x.masv > 0) 
                 	insert_Tail(&L, x);
             	break;
