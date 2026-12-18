@@ -1,1 +1,62 @@
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct {
+    char ten[30];
+    int ma;
+    float d1, d2, d3;
+    float dtb;
+} SV;
+
+void nhap(int n, SV a[]) {
+    for (int i = 0; i < n; i++) {
+        scanf("%s%d%f%f%f",
+                  a[i].ten, &a[i].ma, &a[i].d1, &a[i].d2, &a[i].d3);
+            a[i].dtb = (a[i].d1 + a[i].d2 + a[i].d3) / 3;
+    }
+}
+
+void in(int n, SV a[]) {
+    for (int i = 0; i < n; i++) {
+        printf("%s %d %.2f, %.2f %.2f %.2f\n",
+               a[i].ten, a[i].ma, a[i].d1, a[i].d2, a[i].d3, a[i].dtb);
+    }
+}
+
+void swap(SV *x, SV *y) {
+    SV tmp = *x;
+    *x = *y;
+    *y = tmp;
+}
+
+void sxep(int n, SV a[]) {
+    for (int i = 0; i < n - 1; i++) {
+        int vtmin = i;
+        for (int j = i + 1; j < n; j++) {
+            if (strcmp(a[j].ten, a[vtmin].ten) < 0) {
+                vtmin = j;
+            }
+        }
+        if (vtmin != i) {
+            swap(&a[vtmin], &a[i]);
+        }
+    }
+}
+
+void dssx(int n, SV a[]) {
+    in(n, a);
+}
+
+int main() {
+    int n;
+    scanf("%d", &n);
+    SV a[n]; 
+    nhap(n, a);
+    printf("Danh sach da sap xep\n");
+    printf("%d\n", n);
+    sxep(n, a);
+    in(n, a);
+    return 0;
+}
